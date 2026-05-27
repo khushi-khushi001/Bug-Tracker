@@ -1,4 +1,4 @@
-
+require("dotenv").config();
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
@@ -28,7 +28,7 @@ app.use(express.static(path.join(__dirname, "/public")));
 
 
 
-mongoose.connect("mongodb://127.0.0.1:27017/bugtracker")
+mongoose.connect(process.env.MONGO_URL)
 .then (() => console.log("DB is connected"))
 .catch(err => console.log(err));
 
