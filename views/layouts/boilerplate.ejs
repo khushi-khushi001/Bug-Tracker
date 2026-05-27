@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Tracker</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 🔥 NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/bugs">🐞 BugTracker</a>
+
+        <button class="navbar-toggler" type="button" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/bugs">Home</a>
+            </li>
+
+            <% if (currentUser) { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/bugs/new">Create Bug</a>
+            </li>
+            <% } %>
+          </ul>
+
+          <div class="d-flex align-items-center">
+
+            <% if (!currentUser) { %>
+              <a href="/login" class="btn btn-outline-light me-2">Login</a>
+              <a href="/signup" class="btn btn-success">Signup</a>
+            <% } else { %>
+              <span class="text-white me-3">
+                👋 <%= currentUser.username %>
+              </span>
+              <a href="/logout" class="btn btn-danger">Logout</a>
+            <% } %>
+
+          </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <!-- 🔥 ERROR FLASH -->
+    <% if (Array.isArray(error) && error.length > 0 && error[0] && error[0].trim() !== "") { %>
+    <div class="alert alert-danger alert-dismissible fade show">
+        <%= error[0] %>
+        <button class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <% } %>
+
+    <!-- 🔥 SUCCESS FLASH -->
+    <% if (Array.isArray(success) && success.length > 0 && success[0] && success[0].trim() !== "") { %>
+    <div class="alert alert-success alert-dismissible fade show">
+        <%= success[0] %>
+        <button class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <% } %>
+
+    <!-- 🔥 PAGE CONTENT -->
+    <div class="container mt-4">
+        <%- body %>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

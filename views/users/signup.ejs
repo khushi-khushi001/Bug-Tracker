@@ -1,0 +1,27 @@
+<%- layout("layouts/boilerplate") %>
+
+<div class="container mt-5">
+    <div class="card p-4 col-md-4 mx-auto shadow">
+        <h3 class="text-center">Signup</h3>
+
+        <form action="/signup" method="POST">
+          <input type="text" name="username" 
+            placeholder="Username" class="form-control mb-3" required>
+
+           <input type="password" name="password" 
+           placeholder="Password" class="form-control mb-3" required>
+
+            <input type="email" name="email" 
+            placeholder="Email" class="form-control mb-3" required>     
+             
+              <select name="role" class="form-select">
+                <option value="Admin">Admin</option>
+                <option value="Tester">Tester</option>
+                <option value="Developer">Developer</option>
+              </select>     
+              <br>
+            <button class="btn btn-success w-100">Signup</button>
+        </form>
+    </div>
+</div>
+

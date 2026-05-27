@@ -1,0 +1,51 @@
+<%- layout("layouts/boilerplate") %>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">✏️ Edit Bug</h2>
+
+    <form action="/bugs/<%= bug._id %>?_method=PUT" method="POST">
+
+        <!-- Title -->
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="bug[title]" 
+                   class="form-control" 
+                   value="<%= bug.title %>" required>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="bug[description]" 
+                      class="form-control" required><%= bug.description %></textarea>
+        </div>
+
+        <!-- Priority -->
+        <div class="mb-3">
+            <label class="form-label">Priority</label>
+            <select name="bug[priority]" class="form-select">
+                <option value="Low" <%= bug.priority === "Low" ? "selected" : "" %>>Low</option>
+                <option value="Medium" <%= bug.priority === "Medium" ? "selected" : "" %>>Medium</option>
+                <option value="High" <%= bug.priority === "High" ? "selected" : "" %>>High</option>
+            </select>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="bug[status]" class="form-select">
+                <option value="Open" <%= bug.status === "Open" ? "selected" : "" %>>Open</option>
+                <option value="In Progress" <%= bug.status === "In Progress" ? "selected" : "" %>>In Progress</option>
+                <option value="Closed" <%= bug.status === "Closed" ? "selected" : "" %>>Closed</option>
+            </select>
+        </div>
+
+        <!-- Buttons -->
+        <div class="text-center">
+            <button class="btn btn-primary">Update Bug</button>
+            <a href="/bugs" class="btn btn-secondary">Cancel</a>
+        </div>
+
+    </form>
+</div>
+

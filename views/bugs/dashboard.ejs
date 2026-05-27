@@ -1,0 +1,107 @@
+<%- layout("layouts/boilerplate") %>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">📊 Dashboard</h2>
+
+    <div class="row g-4">
+
+        <!-- Total -->
+        <div class="col-md-3">
+            <div class="card text-white bg-dark shadow">
+                <div class="card-body text-center">
+                    <h5>Total Bugs</h5>
+                    <h2><%= total %></h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open -->
+        <div class="col-md-3">
+            <div class="card text-white bg-danger shadow">
+                <div class="card-body text-center">
+                    <h5>Open</h5>
+                    <h2><%= open %></h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- In Progress -->
+        <div class="col-md-3">
+            <div class="card text-dark bg-warning shadow">
+                <div class="card-body text-center">
+                    <h5>In Progress</h5>
+                    <h2><%= progress %></h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Closed -->
+        <div class="col-md-3">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body text-center">
+                    <h5>Closed</h5>
+                    <h2><%= closed %></h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- Back Button -->
+    <div class="mt-4">
+        <a href="/bugs" class="btn btn-primary">← Back to Bugs</a>
+    </div>
+
+</div>
+
+<div id="chartData"
+     data-open="<%= open %>"
+     data-progress="<%= progress %>"
+     data-closed="<%= closed %>">
+</div>
+
+<div>
+    <canvas id="bugChart"></canvas>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const el = document.getElementById("chartData");
+
+    const openCount = Number(el.dataset.open);
+    const progressCount = Number(el.dataset.progress);
+    const closedCount = Number(el.dataset.closed);
+
+    console.log(openCount, progressCount, closedCount);
+
+    const ctx = document.getElementById('bugChart');
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Open', 'In Progress', 'Closed'],
+       datasets: [{
+        label: 'Bug Status',
+        data: [openCount, progressCount, closedCount],
+
+       backgroundColor: [
+            'rgba(220, 53, 69, 0.7)',   // Open → red
+            'rgba(255, 193, 7, 0.7)',   // In Progress → yellow
+            'rgba(25, 135, 84, 0.7)'    // Closed → green
+        ],
+
+        borderColor: [
+            'rgba(220, 53, 69, 1)',
+            'rgba(255, 193, 7, 1)',
+            'rgba(25, 135, 84, 1)'
+        ],
+
+      borderWidth: 1
+    }]
+        }
+    });
+
+  });
+</script>

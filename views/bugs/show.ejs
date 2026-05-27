@@ -1,0 +1,81 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+
+    <!-- Card -->
+    <div class="card shadow-lg">
+
+      <!-- Header -->
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">🐞 <%= bug.title %></h4>
+
+        <!-- Status Badge -->
+        <span class="badge bg-info">
+          <%= bug.status %>
+        </span>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body">
+
+        <!-- Description -->
+        <p class="card-text">
+          <strong>Description:</strong><br>
+          <%= bug.description %>
+        </p>
+
+        <!-- Priority -->
+        <p>
+          <strong>Priority:</strong>
+          <span class="badge 
+            <%= bug.priority === 'High' ? 'bg-danger' : 
+                bug.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-success' %>">
+            <%= bug.priority %>
+          </span>
+        </p>
+
+        <!-- Author -->
+        <p>
+          <strong>Created By:</strong>
+          <%= bug.author ? bug.author.username : "Unknown" %>
+        </p>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="card-footer d-flex justify-content-between">
+
+        <!-- Back -->
+        <a href="/bugs" class="btn btn-secondary">
+          ⬅ Back
+        </a>
+
+        <!-- Actions -->
+        <% if (currentUser && bug.author && bug.author._id.equals(currentUser._id)) { %>
+
+          <div>
+
+            <a href="/bugs/<%= bug._id %>/edit" 
+               class="btn btn-outline-primary me-2">
+              Edit
+            </a>
+
+            <form action="/bugs/<%= bug._id %>?_method=DELETE" 
+                  method="POST" style="display:inline;">
+              <button class="btn btn-outline-danger"
+                      onclick="return confirm('Are you sure?')">
+                Delete
+              </button>
+            </form>
+
+          </div>
+
+        <% } %>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

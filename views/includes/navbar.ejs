@@ -1,0 +1,63 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" href="/bugs">
+      🐞 BugTracker
+    </a>
+
+    <!-- Toggle (mobile view) -->
+    <button class="navbar-toggler" type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Left Side -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/bugs">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/bugs/dashboard">Dashboard</a>
+        </li>
+
+        <% if (currentUser) { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/bugs/new">Create Bug</a>
+        </li>
+        <% } %>
+      </ul>
+
+      <!-- Right Side -->
+      <div class="d-flex align-items-center">
+
+        <% if (!currentUser) { %>
+          <!-- Guest -->
+          <a href="/login" class="btn btn-outline-light me-2">
+            Login
+          </a>
+          <a href="/signup" class="btn btn-success">
+            Signup
+          </a>
+
+        <% } else { %>
+          <!-- Logged In -->
+          <span class="text-white me-3">
+            👋 <%= currentUser.username %>
+          </span>
+
+          <a href="/logout" class="btn btn-danger">
+            Logout
+          </a>
+        <% } %>
+
+      </div>
+
+    </div>
+  </div>
+</nav>
