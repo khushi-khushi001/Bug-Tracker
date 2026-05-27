@@ -62,7 +62,9 @@ app.use((req, res, next) => {
     next();
 });
 
-
+app.get("/", (req, res) => {
+    res.redirect("/bugs");
+});
 
 app.use("/bugs", bugRoutes); 
 app.use("/", userRoutes);
