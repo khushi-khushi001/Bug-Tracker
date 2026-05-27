@@ -63,7 +63,9 @@ app.use((req, res, next) => {
 });
 
 
-
+app.get("/", (req, res) => {
+    res.redirect("/bugs");
+})
 
 app.use("/bugs", bugRoutes); 
 app.use("/", userRoutes);
@@ -95,9 +97,7 @@ app.use((err, req, res, next) => {
     res.redirect("/bugs");
 });*/
 
-app.get("/", (req, res) => {
-    res.redirect("/bugs");
-})
+
 
 app.listen(8080, () => {
     console.log("server is listening to port 8080");
